@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine 💖</title>
+
+  <!-- Fix 404 by inlining a tiny emoji favicon -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><90%22>💖</text></svg>
+
+  <style>
+    :root {
+      --pink:#ff4d6d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: pink;
+      font-family: Arial, sans-serif;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      position: relative; /* anchor for the 'no' button */
+      width: 320px;
+      min-height: 220px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+    h2 {
+      margin-top: 0;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 18px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.08s ease;
+    }
+    button:active { transform: scale(0.98); }
+    #yes {
+      background: var(--pink);
+      color: white;
+    }
+    #no {
+      background: #ddd;
+      position: absolute; /* lets it move inside .box */
+      left: 50%;
+      top: 70%;
+      transform: translate(-50%, -50%);
+    }
+    #result {
+      margin: 0;
+      color: var(--pink);
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box" id="box">
+    <h2>Will you be my Valentine? 💘</h2>
+    <button id="yes" onclick="yesClicked()">YES 😍</button>
+    <button id="no" type="button">No 🙃</button>
+    <!-- live region for accessibility when YES is clicked -->
+    <div id="live" aria-live="polite" style="position:absolute;left:-9999px;"></div>
+  </div>
+
+  <script>
+    const box = document.getElementById('box');
+    const noBtn = document.getElementById('no');
+
+    function moveNoButton() {
+      const boxRect = box.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      // Compute available space inside the box for the button's top-left corner
+      const maxX = boxRect.width - btnRect.width;
+      const maxY = boxRect.height - btnRect.height;
+
+      // Random position within bounds
+      const x = Math.random() * Math.max(0, maxX);
+      const y = Math.random() * Math.max(0, maxY);
+
+      // Place relative to the .box container
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      noBtn.style.transform = `translate(0,0)`; // reset initial centering
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('focus', moveNoButton); // keyboard users
+
+    function yesClicked() {
+      // Replace the box contents (keeps scripts intact)
+      box.innerHTML = "<h1 id='result'>YAY!! 💖💖💖<br>You just made my day 😍</h1>";
+      document.getElementById('live').textContent = 'YAY!! You just made my day!';
+    }
+  </script>
+</body>
+</html>
